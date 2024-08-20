@@ -1,4 +1,4 @@
-To create a detailed wiki page for your 60 GHz mmWave link setup, here's a template and structure that you can follow:
+
 
 ### **Title**: 60 GHz mmWave Link Setup with Sivers 60 GHz mmWave Kit and PlutoSDRs
 
@@ -11,7 +11,7 @@ This wiki page describes the setup and configuration of a 60 GHz mmWave communic
 
 #### **Hardware Components**
 1. **Sivers 60 GHz mmWave Kit**
-   - Model: [Specify the model]
+   - Model: EVK06002
    - Purpose: High-frequency RF front-end for 60 GHz band communication.
    - Features: [List key features such as integrated antenna, power output, etc.]
 
