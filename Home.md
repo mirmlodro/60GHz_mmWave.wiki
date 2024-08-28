@@ -13,7 +13,7 @@ This wiki page describes the setup and configuration of a 60 GHz mmWave communic
 1. **Sivers 60 GHz mmWave Kit**
    - Model: EVK06002
    - Purpose: High-frequency RF front-end for 60 GHz band communication.
-   - Features: [List key features such as integrated antenna, power output, etc.]
+   
 
 2. **PlutoSDR (ADALM-PLUTO)**
    - Role: IF signal generation and transmission.
@@ -52,10 +52,6 @@ This wiki page describes the setup and configuration of a 60 GHz mmWave communic
      - Configures transmission power, frequency, and other RF parameters.
    - Operating System: Windows 11
    - Key Commands:
-     - Example: Setting transmission frequency:
-       ```bash
-       ./ederCtrl --set-frequency 60e9
-       ```
 
 ---
 
@@ -73,28 +69,16 @@ This wiki page describes the setup and configuration of a 60 GHz mmWave communic
 #### **Signal Generation and Transmission**
 1. **Baseband Signal Generation (MATLAB)**
    - Design baseband signals (e.g., QPSK, QAM).
-   - Example code:
-     ```matlab
-     % Generate QPSK baseband signal
-     data = randi([0 3], 1000, 1);
-     qpsk_signal = pskmod(data, 4, pi/4);
-     ```
+
 
 2. **IF Signal Generation (MATLAB)**
    - Upconvert the baseband signal to an IF suitable for the PlutoSDR.
    - Example code:
-     ```matlab
-     % Upconvert baseband to IF
-     if_signal = qpsk_signal .* exp(1i*2*pi*f_if*t).';
-     ```
+
 
 3. **RF Transmission (Eder Framework)**
    - Use the Eder software to set the transmission frequency to 60 GHz and transmit the IF signal.
-   - Commands:
-     ```bash
-     ./ederCtrl --set-frequency 60e9
-     ./ederCtrl --transmit --data-path ./if_signal.bin
-     ```
+
 
 ---
 
@@ -105,12 +89,7 @@ This wiki page describes the setup and configuration of a 60 GHz mmWave communic
 
 2. **Signal Processing (MATLAB)**
    - Demodulate and analyze the received signal.
-   - Example analysis code:
-     ```matlab
-     % Demodulation of received signal
-     received_signal = cos(2*pi*f_if*t + phase_shift); % Example
-     demodulated_signal = pskdemod(received_signal, 4, pi/4);
-     ```
+
 
 ---
 
